@@ -7,11 +7,13 @@ import os
 logger = logging.getLogger(__name__)
 
 if __name__ == "__main__":
-  logging.basicConfig(format="{asctime} - {levelname} - {filename}:{funcName}:{lineno} {message}",
-                      style="{", # for the format
-                      filename=os.path.dirname(os.path.realpath(__file__))+"/main.log",
-                      level=logging.INFO,
-                      filemode="w")
+  logging.basicConfig(
+    format="{asctime} - {levelname} - {filename}:{funcName}:{lineno} {message}",
+    style="{", # for the format
+    filename=os.path.dirname(os.path.realpath(__file__))+"/main.log",
+    level=logging.INFO,
+    filemode="w"
+  )
   protocol = lsp.Protocol(logger)
   HEADER_PATTERN = re.compile(r"^Content-Length: (\d+)\r\n$")
   content_length = 0
@@ -32,7 +34,6 @@ if __name__ == "__main__":
         break
       try:
         message = json.loads(body)
-        #protocol.handle_message(message)
         protocol.handle_message(message)
       except Exception as exc:
         logger.error("Unable to handle message: " + body)

@@ -13,11 +13,14 @@ class Protocol:
     # send InitializeResult
     params = request.params
     self.logger.info(f"Language Server Initialized: {params}")
+    # TODO make this its own separate file
     return Response(request.id, {
-      "capabilities" : {},
+      "capabilities" : {
+        # "textDocumentSync" : 1 # full updates
+      },
       "serverInfo": {
         "name" : "kdb-q-lsp",
-        "version" : "0.1"
+        "version" : "0.0.1"
       }
     })
 

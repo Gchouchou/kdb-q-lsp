@@ -18,7 +18,10 @@ class ResponseError:
 
 class Response:
   jsonrpc = "2.0"
-  def __init__(self, id: int | str, data: str | int | bool | Dict | None | ResponseError) -> None:
+  def __init__(self,
+               id: int | str,
+               data: str | int | bool | Dict | None | ResponseError
+               ) -> None:
     self.id = id
     self.data = data
   def serialize(self) -> str:
@@ -41,8 +44,6 @@ class Notification:
     self.params = params
 
 def convert_msg(msg: Dict) -> Request | Notification:
-  if msg["jsonrpc"] != "2.0":
-    raise ValueError("not valid rpc message")
   if msg["id"]:
     return Request(msg["id"], msg["method"], msg["params"])
   else:
